@@ -192,13 +192,13 @@ class EventArchiver extends \CIC\Cicbase\Scheduler\AbstractTask {
 	 */
 	protected function shouldArchive(\CIC\Cicevents\Domain\Model\Event $event, $conf = array()) {
 		$typeUID = $event->getType()->getUid();
-		$hasOnlyCategories = count($this->onlyCategories);
-		$hasExcludeCategories = count($this->excludeCategories);
+		$hasOnlyCategories = count($this->onlyCategories ?? []);
+		$hasExcludeCategories = count($this->excludeCategories ?? []);
 
-		if(count($this->excludeTypes) && in_array($typeUID, $this->excludeTypes)) {
+		if(count($this->excludeTypes ?? []) && in_array($typeUID, $this->excludeTypes)) {
 			return FALSE;
 		}
-		if(count($this->onlyTypes) && !in_array($typeUID, $this->onlyTypes)) {
+		if(count($this->onlyTypes ?? []) && !in_array($typeUID, $this->onlyTypes)) {
 			return FALSE;
 		}
 

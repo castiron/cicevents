@@ -45,7 +45,7 @@ class EventRepository extends \CIC\Cicbase\Persistence\Repository {
 	public function findAll($limit = 0, $offset = 0) {
 		$query = $this->getQuery();
 
-		if(count($this->filters) > 0) {
+		if(count($this->filters ?? []) > 0) {
 			$query->matching($query->logicalAnd($this->filters));
 		}
 
@@ -252,7 +252,7 @@ class EventRepository extends \CIC\Cicbase\Persistence\Repository {
 		foreach($occurrences as $occurrence) {
 			$occurrenceConstraints[] = $query->contains('occurrences', $occurrence);
 		}
-		if(count($occurrenceConstraints)) {
+		if(count($occurrenceConstraints ?? [])) {
 			$this->filters[] = $query->logicalOr($occurrenceConstraints);
 		}
 

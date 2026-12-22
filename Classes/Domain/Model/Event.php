@@ -687,7 +687,7 @@ class Event extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	 */
 	public function setOccurrences($occurrences) {
 		$this->occurrences = $occurrences;
-		if (count($this->occurrences)) {
+		if (count($this->occurrences ?? [])) {
 			$this->occurrences->rewind();
 			$this->firstOccurrence = $this->occurrences->current();
 		}
@@ -705,7 +705,7 @@ class Event extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	 * @param \CIC\Cicevents\Domain\Model\Occurrence $occurrence
 	 */
 	public function addOccurrence($occurrence) {
-		if (!count($this->occurrences)) {
+		if (!count($this->occurrences ?? [])) {
 			$this->firstOccurrence = $occurrence;
 		}
 		$this->occurrences->attach($occurrence);

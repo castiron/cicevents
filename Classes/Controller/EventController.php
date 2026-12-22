@@ -572,7 +572,7 @@ class EventController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 		$this->eventRepository->addFilters($params);
 		$events = $this->eventRepository->findAll($limit, $offset);
 		$allFilteredEvents = $this->eventRepository->findAll();
-		$numberOfPages = $limit ? ceil(count($allFilteredEvents) / $limit) : 1;
+		$numberOfPages = $limit ? ceil(count($allFilteredEvents ?? []) / $limit) : 1;
 
 		$this->setupFiltersForm();
 		$this->setupPagination($currentPage, $numberOfPages);
